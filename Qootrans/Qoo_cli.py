@@ -17,7 +17,7 @@ class TransEngine:
         trans.argtypes, trans.restype = (c_int, c_wchar_p), c_wchar_p
         self.trans = trans
 
-        self.start_obj = start(b"CSUSER123455", b"C:\Program Files (x86)\ChangShinSoft\ezTrans XP\Dat")
+        self.start_obj = start(b"CSUSER123455", rb"C:\Program Files (x86)\ChangShinSoft\ezTrans XP\Dat")
 
 
 def stop():
@@ -28,7 +28,7 @@ def stop():
 try:
     engine_object = WinDLL(r"C:\Program Files (x86)\ChangShinSoft\ezTrans XP\J2KEngine.dll")
 except Exception as e:
-    print(str(e).join("\n이지트랜스 설치 경로는 반드시 C:\\Program Files (x86)\\ChangShinSoft\\ezTrans XP\\가 돼야 합니다."))
+    print(str(e) + ("\n이지트랜스 설치 경로는 반드시 C:\\Program Files (x86)\\ChangShinSoft\\ezTrans XP\\가 돼야 합니다."))
     stop()
 
 eng = TransEngine()
@@ -84,7 +84,7 @@ def main(a22):  # 텍스트 파일들 번역용, 텍스트 파일 목록만 전�
 
 if __name__ == "__main__":
     freeze_support()
-    print("Qootrans CLI ver.0.3 !@!번역할 텍스트는 utf-8 인코딩, .txt 확장자여야 합니다!@!")
+    print("Qootrans CLI ver.0.3.1 !@!번역할 텍스트는 utf-8 인코딩, .txt 확장자여야 합니다!@!")
 
     if len(sys.argv) == 1:
         # 인자가 없으면 실행됨.
