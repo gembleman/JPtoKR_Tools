@@ -26,11 +26,15 @@ ffmpeg라는 프로그램이 설치되어 있지 않으면, 따로 설치하거�
 돌리는 데 필요한 컴퓨터 사양은 먼저 엔비디아 그래픽 카드여야 하고 vram이 최소 4기가는 되야 합니다.  
 엔비디아 그래픽카드가 없을 경우, 자동으로 cpu로 진행되는데 그럼 매우 느립니다.  
 램은 최소 8기가, cpu는 적당한 거.  
-저장 용량은 6.64기가 정도 필요합니다. 최대한 줄여서 저 정도네요. 게임 하나 받는다고 생각하셔요...  
+저장 용량은 5기가 정도 필요합니다. 그중 3.1기가는 처음 실행할 때 내려받는 음성 인식 모델입니다. 게임 하나 받는다고 생각하셔요...  
+
+### 소스 코드로 실행할 때
+`pip install faster-whisper "av<18" nvidia-cublas-cu12 librosa srt send2trash ffmpeg-python PyQt6`  
+`nvidia-cublas-cu12`는 그래픽카드로 돌리는 데 필요합니다. CUDA를 따로 설치하지 않아도 됩니다.  
 
 ### 기타 정보
 프로그램이 사용하는 음성 인식 모델은 openai 회사에서 배포한 whisper large-v2 모델에서  
-약간 개조를 거친 faster-whisper large-v2모델을 사용합니다.  
+약간 개조를 거친 [Systran/faster-whisper-large-v2](https://huggingface.co/Systran/faster-whisper-large-v2) 모델을 사용합니다.  
 
 음성 인식이 가장 정확하게 되는 언어는 스페인어 1위, 영어 3위, 일본어 6위, 한국어 27위, 중국어 30위 순입니다.  
 도표 참조하세요  

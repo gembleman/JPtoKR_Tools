@@ -1,12 +1,19 @@
 import ffmpeg
 import faster_whisper
 import send2trash
-import torch
-import huggingface_hub
+import ctranslate2
+import ctypes
+import nvidia.cublas
 import librosa
 import srt
 import pathlib
 import datetime
+
+def load_cuda_libraries():
+    folder = pathlib.Path(nvidia.cublas.__path__[0]) / "bin"
+    for name in ("cublasLt64_12.dll", "cublas64_12.dll"):
+        ctypes.CDLL(str(folder / name))
+
 
 class recognizion:
     def __init__(self, file_dics, method):
@@ -20,10 +27,11 @@ class recognizion:
 
     def run(self):
         
-        if torch.cuda.is_available():#cpu, gpu 확인해서 진행.
+        if ctranslate2.get_cuda_device_count() > 0:
+            load_cuda_libraries()
             print("사용할 수 있는 gpu가 있습니다. \nnvidia gpu로 진행합니다.")
             self.device = "cuda"
-            self.compute_type = "int8_float16"
+            self.compute_type = "int8_float16" if "int8_float16" in ctranslate2.get_supported_compute_types("cuda") else "int8"
         else:
             print("사용할 수 있는 gpu가 감지되지 않습니다. cpu로 진행합니다.")
             self.device = "cpu"
@@ -123,11 +131,7 @@ class recognizion:
         self.language = language
         self.audio_file_path = file_path
         self.device2 = device
-        model_path = huggingface_hub.snapshot_download(repo_id= "gemble/whisper-large-v2-ct2-int8_float16" , library_name= "whisper-large-v2-ct2-int8_float16", cache_dir="VoatG/model")#model 다운로드
-        #print(model_path)
-        model_path = model_path + "\whisper-large-v2-ct2-int8_float16"
-        self.model = faster_whisper.WhisperModel(model_path, device = self.device2)
-        #compute_type=self.compute_type 빼버림. - float16을 지원하지 않는 그래픽카드도 있음.
+        self.model = faster_whisper.WhisperModel("Systran/faster-whisper-large-v2", device=self.device2, compute_type=self.compute_type, download_root="VoatG/model")
         if self.nym == "sub":
             with open(self.file_path_sub, "w", encoding="utf-8") as save:
                 for i, audio_segment in enumerate(self.audio_segments):

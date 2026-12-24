@@ -7,8 +7,9 @@ from PyInstaller.utils.hooks import collect_all
 datas = [('voat.ui', '.')]
 binaries = []
 hiddenimports = []
-tmp_ret = collect_all('librosa')
-datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+for package in ('librosa', 'nvidia.cublas'):
+    tmp_ret = collect_all(package)
+    datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
 
 block_cipher = None
